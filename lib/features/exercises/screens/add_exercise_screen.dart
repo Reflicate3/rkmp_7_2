@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../models/exercise.dart';
 
 class AddExerciseScreen extends StatefulWidget {
@@ -42,14 +41,14 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
       equipment: _equip,
       difficulty: _diff,
     );
-    // ВАЖНО: здесь pop НЕ делаем — контейнер выполнит pushReplacement('/')
+    // ВАЖНО: здесь pop не делаем — контейнер выполнит pushReplacement
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => context.pop()),
+        leading: BackButton(onPressed: () => Navigator.of(context).pop()),
         title: const Text('Добавить упражнение'),
         actions: [
           IconButton(
@@ -90,10 +89,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
               label: 'Группа мышц',
               value: _muscle,
               items: MuscleGroup.values
-                  .map((e) => DropdownMenuItem(
-                value: e,
-                child: Text(_muscleName(e)),
-              ))
+                  .map((e) =>
+                  DropdownMenuItem(value: e, child: Text(_muscleName(e))))
                   .toList(),
               onChanged: (v) => setState(() => _muscle = v ?? _muscle),
             ),
@@ -102,10 +99,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
               label: 'Оборудование',
               value: _equip,
               items: Equipment.values
-                  .map((e) => DropdownMenuItem(
-                value: e,
-                child: Text(_equipName(e)),
-              ))
+                  .map((e) =>
+                  DropdownMenuItem(value: e, child: Text(_equipName(e))))
                   .toList(),
               onChanged: (v) => setState(() => _equip = v ?? _equip),
             ),
@@ -114,10 +109,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
               label: 'Сложность',
               value: _diff,
               items: Difficulty.values
-                  .map((e) => DropdownMenuItem(
-                value: e,
-                child: Text(_diffName(e)),
-              ))
+                  .map((e) =>
+                  DropdownMenuItem(value: e, child: Text(_diffName(e))))
                   .toList(),
               onChanged: (v) => setState(() => _diff = v ?? _diff),
             ),

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import 'features/exercises/screens/exercises_container.dart';
 import 'features/exercises/screens/about_screen.dart';
 import 'features/exercises/screens/gallery_screen.dart';
 import 'features/exercises/screens/favorites_screen.dart';
 import 'features/exercises/screens/exercise_detail_screen.dart';
 import 'features/exercises/screens/add_exercise_screen.dart';
+
 import 'features/exercises/navigation_args.dart';
 import 'features/exercises/models/exercise.dart';
 
@@ -30,12 +32,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/gallery',
       name: 'gallery',
-      builder: (context, state) {
-        final args = state.extra is GalleryArgs
-            ? state.extra as GalleryArgs
-            : const GalleryArgs();
-        return GalleryScreen(hideBack: args.hideBack);
-      },
+      builder: (context, state) => const GalleryScreen(), // без hideBack/extra
     ),
     GoRoute(
       path: '/favorites',

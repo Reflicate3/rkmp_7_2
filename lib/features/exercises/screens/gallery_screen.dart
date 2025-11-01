@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class GalleryScreen extends StatelessWidget {
-  const GalleryScreen({super.key, this.hideBack = false});
-
-  final bool hideBack;
+  const GalleryScreen({super.key});
 
   static const String _category = 'sport';
   static const String _size = '200x200';
@@ -17,8 +15,7 @@ class GalleryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: hideBack ? null : BackButton(onPressed: () => context.pop()),
+        leading: BackButton(onPressed: () => context.pop()),
         title: const Text('Галерея'),
       ),
       body: GridView.builder(

@@ -35,8 +35,3 @@ class AddExerciseArgs {
 
   AddExerciseArgs({required this.onSave});
 }
-
-class GalleryArgs {
-  final bool hideBack;
-  const GalleryArgs({this.hideBack = false});
-}

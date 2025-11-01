@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../models/exercise.dart';
 
 class ExerciseDetailScreen extends StatelessWidget {
@@ -17,7 +16,7 @@ class ExerciseDetailScreen extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(onPressed: () => context.pop()),
+        leading: BackButton(onPressed: () => Navigator.of(context).pop()),
         title: Text(item.title),
         actions: [
           IconButton(
